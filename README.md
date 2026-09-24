@@ -1,7 +1,7 @@
 # Hi, I'm Phani
 
 
-I build ML systems that go beyond notebooks into production with tests, monitoring, and CI/CD.
+Data Scientist with an M.S. in Electrical and Computer Engineering. I build LLM systems (RAG, document processing, agentic workflows) and anomaly detection models, and take them past notebooks into production with tests, monitoring, and CI/CD.
 
 ## What I work with
 
@@ -24,6 +24,11 @@ A **LangGraph router reasons over each request** and sends it to read-only text-
 QLoRA SFT + 2000-step GRPO with execution-based rewards on Qwen2.5-Coder-7B. Achieves **38.20% on BIRD Mini-Dev PostgreSQL — beating GPT-4o (34.44%)** and 15+ points above Qwen2.5-Coder-32B, plus 45.20% on BIRD Mini-Dev SQLite. Trained on a single RTX 5080 Laptop GPU (16 GB VRAM) in ~24h, ~$3 in API costs. Three reward signals (execution match, sqlglot syntax, format) against live Postgres+pgvector. Models published as safetensors and GGUF (Q4_K_M/Q5_K_M/Q8_0) for Ollama/llama.cpp.
 
 `Python` `PyTorch` `Unsloth` `TRL` `QLoRA` `GRPO` `Qwen` `PostgreSQL` `pgvector` `sqlglot` `llama.cpp` `GGUF`
+
+### [SECOM Wafer Fail Detection](https://github.com/phanipal/Secom_Anomaly_Detection) — Semiconductor Anomaly Detection
+Flags failing wafer lots from 590 process sensors (1,567 lots, 6.6% fail rate). Isolation Forest vs class-weighted Logistic Regression and XGBoost under leakage-safe stratified 5-fold CV: **0.71 ROC-AUC, 2.5x the random PR-AUC baseline, 34% of failing lots caught at a 10% false-alarm rate**. SHAP ranks the sensors driving fail risk; a daily Airflow DAG retrains with a PR-AUC floor.
+
+`Python` `Scikit-learn` `XGBoost` `SHAP` `Apache Airflow` `Docker`
 
 ### [IntelliDesk](https://github.com/phanipal/Intellidesk) — AI-Powered IT Service Desk
 ML ticket-triage system with dual XGBoost classifiers for category and priority. Solved a 12:1 class imbalance using sqrt-scaled weights after standard balanced weighting hurt F1. Sentence-transformer + FAISS retriever for knowledge base search. MLflow tracking, Evidently drift monitoring, 39-check validation suite, full CI/CD.
